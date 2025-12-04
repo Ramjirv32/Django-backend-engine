@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Edit Request</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+  <h3>Edit Pending Request</h3>
+  <a href="{% url 'pending_requests' %}" class="btn btn-secondary mb-3">Back</a>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>UNIVERSITY</label>
+      <input class="form-control" name="UNIVERSITY" value="{{ req.UNIVERSITY }}">
+    </div>
+    <div class="mb-3">
+      <label>ABOUT</label>
+      <textarea class="form-control" name="ABOUT">{{ req.ABOUT }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label>FACULTY_STAFF</label>
+      <input class="form-control" name="FACULTY_STAFF" value="{{ req.FACULTY_STAFF }}">
+    </div>
+    <div class="mb-3">
+      <label>FEES</label>
+      <input class="form-control" name="FEES" value="{{ req.FEES }}">
+    </div>
+    <div class="mb-3">
+      <label>GLOBAL_RANKING</label>
+      <input class="form-control" name="GLOBAL_RANKING" value="{{ req.GLOBAL_RANKING }}">
+    </div>
+    <div class="mb-3">
+      <label>INTERNATIONAL_STUDENTS</label>
+      <input class="form-control" name="INTERNATIONAL_STUDENTS" value="{{ req.INTERNATIONAL_STUDENTS }}">
+    </div>
+    <div class="mb-3">
+      <label>PG_PROGRAMS</label>
+      <input class="form-control" name="PG_PROGRAMS" value="{{ req.PG_PROGRAMS }}">
+    </div>
+    <div class="mb-3">
+      <label>PHD_PROGRAMS</label>
+      <input class="form-control" name="PHD_PROGRAMS" value="{{ req.PHD_PROGRAMS }}">
+    </div>
+    <div class="mb-3">
+      <label>SCHOLARSHIPS</label>
+      <input class="form-control" name="SCHOLARSHIPS" value="{{ req.SCHOLARSHIPS }}">
+    </div>
+    <div class="mb-3">
+      <label>STUDENT_GENDER_RATIO</label>
+      <input class="form-control" name="STUDENT_GENDER_RATIO" value="{{ req.STUDENT_GENDER_RATIO }}">
+    </div>
+    <div class="mb-3">
+      <label>UG_PROGRAMS</label>
+      <input class="form-control" name="UG_PROGRAMS" value="{{ req.UG_PROGRAMS }}">
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save Request</button>
+  </form>
+</div>
+</body>
+</html>

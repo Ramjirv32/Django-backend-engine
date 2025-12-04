@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Question</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background: #f7f7f7; }
+        .box {
+            background: #fff; padding: 25px; margin-top: 40px;
+            border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="box">
+
+        <h2>Edit Question</h2>
+        <hr>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label class="form-label"><strong>Question Text</strong></label>
+            <textarea name="question" class="form-control" required rows="2">{{ question.text }}</textarea>
+
+            <label class="form-label mt-3"><strong>Options</strong></label>
+            <div id="option-box">
+
+                {% for opt in question.options.all %}
+                <div class="row mb-2 option-row">
+                    <div class="col-8">
+                        <input type="text" name="options[]" class="form-control" value="{{ opt.text }}" required>
+                    </div>
+                    <div class="col-4">
+                        <select name="values[]" class="form-control" required>
+                            <option value="E" {% if opt.value == "E" %}selected{% endif %}>E</option>
+                            <option value="I" {% if opt.value == "I" %}selected{% endif %}>I</option>
+                            <option value="S" {% if opt.value == "S" %}selected{% endif %}>S</option>
+                            <option value="N" {% if opt.value == "N" %}selected{% endif %}>N</option>
+                            <option value="T" {% if opt.value == "T" %}selected{% endif %}>T</option>
+                            <option value="F" {% if opt.value == "F" %}selected{% endif %}>F</option>
+                            <option value="J" {% if opt.value == "J" %}selected{% endif %}>J</option>
+                            <option value="P" {% if opt.value == "P" %}selected{% endif %}>P</option>
+                        </select>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <button type="button" onclick="addOption()" class="btn btn-secondary mt-2">+ Add Option</button>
+
+            <button class="btn btn-primary mt-3">Update Question</button>
+            <a href="{% url 'admin_mbti_dashboard' %}" class="btn btn-outline-dark mt-3">Cancel</a>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+function addOption() {
+    let box = document.getElementById("option-box");
+
+    let newRow = document.createElement("div");
+    newRow.className = "row mb-2 option-row";
+
+    newRow.innerHTML = `
+        <div class="col-8">
+            <input type="text" name="options[]" class="form-control" placeholder="New option" required>
+        </div>
+        <div class="col-4">
+            <select name="values[]" class="form-control" required>
+                <option value="">Select Value</option>
+                <option value="E">E</option>
+                <option value="I">I</option>
+                <option value="S">S</option>
+                <option value="N">N</option>
+                <option value="T">T</option>
+                <option value="F">F</option>
+                <option value="J">J</option>
+                <option value="P">P</option>
+            </select>
+        </div>
+    `;
+
+    box.appendChild(newRow);
+}
+</script>
+
+</body>
+</html>

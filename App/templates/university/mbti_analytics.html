@@ -1,0 +1,49 @@
+<!-- templates/university/mbti_analytics.html -->
+{% extends "university/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>MBTI Analytics</h3>
+
+  <div class="row">
+    <div class="col-md-6">
+      <canvas id="typeChart"></canvas>
+    </div>
+    <div class="col-md-6">
+      <h5>Trait Totals</h5>
+      <ul>
+        <li>E: {{ totals.E }}</li>
+        <li>I: {{ totals.I }}</li>
+        <li>S: {{ totals.S }}</li>
+        <li>N: {{ totals.N }}</li>
+        <li>T: {{ totals.T }}</li>
+        <li>F: {{ totals.F }}</li>
+        <li>J: {{ totals.J }}</li>
+        <li>P: {{ totals.P }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  (function(){
+    const labels = {{ type_labels|safe }};
+    const data = {{ type_values|safe }};
+
+    const ctx = document.getElementById('typeChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Number of tests',
+          data: data,
+          backgroundColor: 'rgba(54, 162, 235, 0.6)'
+        }]
+      },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+  })();
+</script>
+{% endblock %}
+

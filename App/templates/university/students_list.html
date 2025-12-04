@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students - Admin</title>
+    <style>
+        body { font-family: Arial; background: #f5f7fb; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border-bottom: 1px solid #ddd; padding: 12px; }
+        th { background: #e5e7eb; }
+        a { text-decoration: none; color: #2563eb; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <h2>Student List</h2>
+        <a href="{% url 'admin_students_export_csv' %}">Download CSV</a>
+    </div>
+
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search..." value="{{ search }}">
+        <button>Search</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.city }}</td>
+            <td>
+                <a href="{% url 'admin_student_detail' s._id %}">View</a> |
+                <a href="{% url 'admin_student_delete' s._id %}" style="color:red;">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

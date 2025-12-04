@@ -1,0 +1,9 @@
+<h2>Upload MBTI Questions (CSV / Excel)</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Select File:</label>
+    <input type="file" name="file" required class="form-control">
+    <br>
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>

@@ -1,0 +1,459 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Top Ranking University</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { background: #f6f7fb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .header-title { text-align:center; font-weight:700; margin-top:18px; font-size:34px; }
+    .card-box { background:#fff; border-radius:12px; padding:18px 14px; box-shadow:0 6px 14px rgba(18,24,32,0.06); text-align:center; }
+    .stats-number { font-weight:800; font-size:26px; margin-top:8px; }
+    .small-note { font-size:0.9rem; color:#666; margin-top:6px; }
+    .tabs-card { background:#fff; padding:18px; border-radius:8px; box-shadow:0 4px 10px rgba(18,24,32,0.04); }
+    .program-list { max-height:220px; overflow:auto; }
+    #donutWrap { max-width:280px; margin:18px auto 8px; }
+  </style>
+</head>
+<body>
+  <p class="header-title">🎓 Top Ranking University</p>
+
+  <div class="container">
+    <div class="row align-items-center g-2">
+      <div class="col-lg-8 col-md-8 col-12">
+        <form id="searchForm" class="d-flex" onsubmit="return false;">
+          <input id="searchInput" name="university_name" class="form-control me-2" placeholder="Search any university" value="{{ request.GET.university_name|default:'' }}">
+          <button id="searchBtn" class="btn btn-primary">Search</button>
+        </form>
+      </div>
+
+      <div class="col-lg-4 col-md-4 col-12 text-end">
+        <a href="{% url 'all_colleges' %}" class="btn btn-outline-dark me-2">📚 View All Colleges</a>
+        <a href="{% url 'student_login' %}" class="btn btn-primary me-2">🎓 Student Login</a>
+
+        <a href="{% url 'login' %}" class="btn btn-success">🔑 Login</a>
+      </div>
+    </div>
+
+    <div class="row mt-4 g-3">
+      <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+        <div class="card-box">
+          <div>UG Programs</div>
+          <div id="totalUG" class="stats-number">0</div>
+        </div>
+      </div>
+
+      <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+        <div class="card-box">
+          <div>PG Programs</div>
+          <div id="totalPG" class="stats-number">0</div>
+        </div>
+      </div>
+
+      <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+        <div class="card-box">
+          <div>PhD Programs</div>
+          <div id="totalPhD" class="stats-number">0</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+        <div class="card-box">
+          <div>Faculty/Staff</div>
+          <div id="totalFaculty" class="stats-number">500</div>
+          <div class="small-note">(Approximate)</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+        <div class="card-box">
+          <div>International</div>
+          <div id="totalInternational" class="stats-number">Data not readily available</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-12 tabs-card">
+        <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#chartTab">Overview Chart</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#programTab">Programs</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#infoTab">University Info</button></li>
+        </ul>
+
+        <div class="tab-content mt-3">
+          <div id="chartTab" class="tab-pane fade show active text-center">
+            <div id="donutWrap">
+              <canvas id="donutChart"></canvas>
+            </div>
+            <div id="chartLegend" class="small-note text-center"></div>
+          </div>
+
+          <div id="programTab" class="tab-pane fade">
+            <div class="row">
+              <div class="col-md-6">
+                <h6>UG Programs</h6>
+                <ul id="ugList" class="list-group program-list mb-3"></ul>
+              </div>
+              <div class="col-md-6">
+                <h6>PG Programs</h6>
+                <ul id="pgList" class="list-group program-list mb-3"></ul>
+                <h6 class="mt-2">PhD Programs</h6>
+                <ul id="phdList" class="list-group program-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="infoTab" class="tab-pane fade">
+            <h5 id="uniTitle"></h5>
+            <p id="aboutText"></p>
+            <p><strong>Fees:</strong> <span id="feesText"></span></p>
+            <p><strong>Scholarships:</strong> <span id="scholarshipsText"></span></p>
+            <p><strong>Student Gender Ratio:</strong> <span id="genderText"></span></p>
+            <p><strong>Global Ranking:</strong> <span id="rankingText"></span></p>
+            <p class="small-note">Last updated: <span id="lastUpdatedText"></span></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+<!-- ⭐ AI CHATBOT WIDGET ADDED ⭐ -->
+<!-- ============================= -->
+
+<!-- Chatbot Container -->
+<div id="chatbot-container"
+     style="position: fixed; bottom: 90px; right: 20px; width: 320px; height: 420px;
+            background: white; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.20);
+            display: none; flex-direction: column; z-index: 999999;">
+    <div style="background:#0d6efd; padding:10px; color:white; 
+                font-weight:600; border-top-left-radius:12px; 
+                border-top-right-radius:12px;">
+        🎓 University AI Assistant
+    </div>
+
+    <div id="chatbot-messages"
+         style="flex:1; padding:10px; overflow-y:auto; background:#f7f9fc;">
+    </div>
+
+    <div style="padding:8px; border-top:1px solid #ddd; display:flex; gap:6px;">
+        <input id="chatbot-input"
+               type="text"
+               placeholder="Ask about any university..."
+               style="flex:1; padding:8px; border-radius:6px; border:1px solid #ccc;">
+        <button id="chatbot-send"
+                style="background:#0d6efd; color:white; border:none; padding:8px 12px;
+                       border-radius:6px; font-weight:600;">
+            Send
+        </button>
+    </div>
+</div>
+
+
+<div id="chatbot-btn"
+     style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px;
+            background:#0d6efd; border-radius:50%; display:flex; justify-content:center; 
+            align-items:center; color:white; font-size:28px; cursor:pointer; z-index:999999;">
+    💬
+</div>
+
+<script>
+// Toggle chatbot visibility
+document.getElementById("chatbot-btn").onclick = function () {
+    const box = document.getElementById("chatbot-container");
+    box.style.display = box.style.display === "flex" ? "none" : "flex";
+};
+
+// Add message to chat window
+function addMessage(sender, text) {
+    let box = document.getElementById("chatbot-messages");
+    let color = sender === "Bot" ? "#e9f3ff" : "#d1ffd6";
+    box.innerHTML += `<div style="background:${color}; padding:6px 10px; 
+                       border-radius:6px; margin-bottom:6px;">
+                        <strong>${sender}:</strong> <span class="msg-text"></span>
+                      </div>`;
+    box.scrollTop = box.scrollHeight;
+
+    if(sender === "Bot") typeEffect(box.lastElementChild.querySelector(".msg-text"), text);
+    else box.lastElementChild.querySelector(".msg-text").innerHTML = text;
+}
+
+// Human-like typing effect
+function typeEffect(el, text, i=0) {
+    if(i < text.length) {
+        el.innerHTML += text[i];
+        i++;
+        setTimeout(() => typeEffect(el, text, i), 20);
+    }
+}
+
+// Send message to chatbot
+document.getElementById("chatbot-send").onclick = function () {
+    let input = document.getElementById("chatbot-input");
+    let query = input.value.trim();
+    if (!query) return;
+
+    addMessage("You", query);
+    input.value = "";
+
+    fetch("/chatbot_ask/", {
+        method: "POST",
+        headers: { 
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify({ message: query })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.reply) addMessage("Bot", data.reply);
+        else addMessage("Bot", "Sorry, I couldn't process that 😔");
+    })
+    .catch(err => addMessage("Bot", "Oops! Something went wrong 😬. Please try again."));
+};
+
+// Allow Enter key to send message
+document.getElementById("chatbot-input").addEventListener("keypress", function(e){
+    if (e.key === "Enter") {
+        document.getElementById("chatbot-send").click();
+        e.preventDefault();
+    }
+});
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+let currentUniData = null;
+
+// Initialize on page load
+$(document).ready(function() {
+    // Load default university if provided in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const defaultUni = urlParams.get('university_name');
+    if (defaultUni) {
+        $('#searchInput').val(defaultUni);
+        performSearch(defaultUni);
+    }
+});
+
+// Handle search button click
+$('#searchBtn').on('click', function() {
+    const query = $('#searchInput').val().trim();
+    if (query) {
+        performSearch(query);
+    } else {
+        alert('Please enter a university name');
+    }
+});
+
+// Handle Enter key in search input
+$('#searchInput').on('keypress', function(e) {
+    if (e.which === 13) { // Enter key
+        e.preventDefault();
+        $('#searchBtn').click();
+    }
+});
+
+// Main search function
+function performSearch(universityName) {
+    $('#searchBtn').text('Searching...').prop('disabled', true);
+    
+    $.ajax({
+        url: '/search/',
+        type: 'GET',
+        data: { university_name: universityName },
+        success: function(data) {
+            currentUniData = data;
+            displayUniversityData(data);
+            $('#searchBtn').text('Search').prop('disabled', false);
+            
+            // Show notification if it's a pending request
+            if (data.requested) {
+                showNotification('Your request has been submitted for admin approval!', 'info');
+            }
+        },
+        error: function(xhr) {
+            $('#searchBtn').text('Search').prop('disabled', false);
+            
+            if (xhr.status === 404) {
+                showNotification('University not found in our database or online', 'warning');
+                clearDisplay();
+            } else if (xhr.status === 400) {
+                showNotification('Please enter a valid university name', 'warning');
+            } else {
+                showNotification('An error occurred. Please try again.', 'error');
+            }
+        }
+    });
+}
+
+// Display university data
+function displayUniversityData(data) {
+    // Set university title
+    $('#uniTitle').text(data.UNIVERSITY || 'Unknown University');
+    
+    // Set about text
+    $('#aboutText').text(data.ABOUT || 'No information available');
+    
+    // Set fees
+    $('#feesText').text(data.FEES || 'N/A');
+    
+    // Set scholarships
+    $('#scholarshipsText').text(data.SCHOLARSHIPS || 'N/A');
+    
+    // Set gender ratio
+    $('#genderText').text(data['STUDENT GENDER RATIO'] || data['STUDENT_GENDER_RATIO'] || 'N/A');
+    
+    // Set ranking
+    $('#rankingText').text(data['GLOBAL RANKING'] || data['GLOBAL_RANKING'] || 'N/A');
+    
+    // Set last updated
+    if (data.LAST_UPDATED) {
+        $('#lastUpdatedText').text(data.LAST_UPDATED);
+    } else if (data.requested_at) {
+        $('#lastUpdatedText').text(data.requested_at);
+    } else {
+        $('#lastUpdatedText').text('N/A');
+    }
+    
+    // Process UG Programs
+    const ugPrograms = parsePrograms(data['UG PROGRAMS'] || data['UG_PROGRAMS'] || '');
+    $('#totalUG').text(ugPrograms.length);
+    displayProgramList('#ugList', ugPrograms);
+    
+    // Process PG Programs
+    const pgPrograms = parsePrograms(data['PG PROGRAMS'] || data['PG_PROGRAMS'] || '');
+    $('#totalPG').text(pgPrograms.length);
+    displayProgramList('#pgList', pgPrograms);
+    
+    // Process PhD Programs
+    const phdPrograms = parsePrograms(data['PHD PROGRAMS'] || data['PHD_PROGRAMS'] || '');
+    $('#totalPhD').text(phdPrograms.length);
+    displayProgramList('#phdList', phdPrograms);
+    
+    // Update faculty
+    $('#totalFaculty').text(data['FACULTY_STAFF'] || data['FACULTY-STUDENT RATIO'] || 'N/A');
+    
+    // Update donut chart
+    updateDonutChart(ugPrograms.length, pgPrograms.length, phdPrograms.length);
+}
+
+// Parse programs from string
+function parsePrograms(programText) {
+    if (!programText || programText === 'N/A') return [];
+    
+    // Split by common separators
+    let programs = programText.split(/[,\n•\-]/);
+    
+    // Clean and filter
+    programs = programs.map(p => p.trim()).filter(p => p.length > 0);
+    
+    return programs;
+}
+
+// Display program list
+function displayProgramList(selector, programs) {
+    const $list = $(selector);
+    $list.empty();
+    
+    if (programs.length === 0) {
+        $list.append('<li class="list-group-item text-muted">No programs listed</li>');
+    } else {
+        programs.forEach(program => {
+            $list.append(`<li class="list-group-item">${program}</li>`);
+        });
+    }
+}
+
+// Update donut chart
+let donutChart = null;
+
+function updateDonutChart(ugCount, pgCount, phdCount) {
+    const ctx = document.getElementById('donutChart').getContext('2d');
+    
+    if (donutChart) {
+        donutChart.destroy();
+    }
+    
+    donutChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['UG Programs', 'PG Programs', 'PhD Programs'],
+            datasets: [{
+                data: [ugCount, pgCount, phdCount],
+                backgroundColor: ['#0d6efd', '#198754', '#ffc107'],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+}
+
+// Clear display
+function clearDisplay() {
+    $('#uniTitle').text('No University Selected');
+    $('#aboutText').text('');
+    $('#feesText').text('N/A');
+    $('#scholarshipsText').text('N/A');
+    $('#genderText').text('N/A');
+    $('#rankingText').text('N/A');
+    $('#lastUpdatedText').text('N/A');
+    $('#totalUG').text('0');
+    $('#totalPG').text('0');
+    $('#totalPhD').text('0');
+    $('#totalFaculty').text('N/A');
+    $('#ugList').empty();
+    $('#pgList').empty();
+    $('#phdList').empty();
+    
+    if (donutChart) {
+        donutChart.destroy();
+        donutChart = null;
+    }
+}
+
+// Show notification
+function showNotification(message, type) {
+    const bgColor = type === 'error' ? '#dc3545' : type === 'info' ? '#0dcaf0' : '#ffc107';
+    
+    const notification = $(`
+        <div class="alert alert-dismissible fade show" 
+             style="position: fixed; top: 20px; right: 20px; z-index: 9999; 
+                    background: ${bgColor}; color: white; max-width: 400px;">
+            ${message}
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+        </div>
+    `);
+    
+    $('body').append(notification);
+    
+    setTimeout(() => {
+        notification.fadeOut(() => notification.remove());
+    }, 5000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">University Admin</span>
+
+    <div>
+      <a class="btn btn-outline-light btn-sm" href="{% url 'pending_requests' %}">Pending Requests</a>
+      <a class="btn btn-outline-light btn-sm" href="{% url 'add_university' %}">Add University</a>
+
+      <!-- NEW Upload Button Added -->
+      
+
+      <a class="btn btn-outline-light btn-sm" href="{% url 'export_universities_csv' %}">Export CSV</a>
+      <a class="btn btn-outline-light btn-sm" href="{% url 'export_universities_pdf' %}">Export PDF</a>
+      <a class="btn btn-warning btn-sm" href="{% url 'admin_mbti_dashboard' %}">MBTI Personality Test</a>
+
+      <a class="btn btn-danger btn-sm" href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+</nav>
+
+
+
+<div class="container mt-4">
+
+  <h3 class="mb-3">📚 University Records</h3>
+
+
+
+  <!-- ===============================
+        NEW UPLOAD SECTION 
+       =============================== -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">📤 Upload University Data</h5>
+      <p class="text-muted small">
+        Upload CSV or Excel files to add/update university records.
+      </p>
+
+      <!-- MESSAGES -->
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- UPLOAD FORM -->
+      <form method="post" enctype="multipart/form-data" action="{% url 'admin-upload' %}">
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-8">
+            <input type="file" class="form-control" name="file" accept=".csv,.xlsx,.xls" required>
+          </div>
+          <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Upload</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- END UPLOAD SECTION -->
+
+
+
+  <!-- UNIVERSITY TABLE -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          {% if universities %}
+            {% for key in universities.0.keys %}
+              <th>{{ key }}</th>
+            {% endfor %}
+          {% endif %}
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for uni in universities %}
+          <tr>
+            {% for value in uni.values %}
+              <td style="white-space: pre-wrap;">{{ value }}</td>
+            {% endfor %}
+
+            <td>
+              <a href="{% url 'edit_university' uni.id %}" class="btn btn-sm btn-primary">Edit</a>
+
+              <a href="{% url 'delete_university' uni.id %}"
+                 class="btn btn-sm btn-danger"
+                 onclick="return confirm('Are you sure to delete this university?');">
+                 Delete
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

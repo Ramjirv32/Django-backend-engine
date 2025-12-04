@@ -1,0 +1,24 @@
+{% extends "university/admin_base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2>📤 Upload College/University Data</h2>
+    <p>Upload a CSV or Excel file to insert/update college details.</p>
+
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label class="form-label fw-bold">Choose CSV / Excel File:</label>
+        <input type="file" name="file" class="form-control" required>
+
+        <button type="submit" class="btn btn-primary mt-3">Upload</button>
+    </form>
+</div>
+
+{% endblock %}

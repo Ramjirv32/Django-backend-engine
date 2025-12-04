@@ -1,0 +1,20 @@
+<!-- university/templates/university/test.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MBTI Test</title>
+</head>
+<body>
+    <h1>MBTI Test</h1>
+    <form method="post" action="{% url 'submit_mbti' %}">
+        {% csrf_token %}
+        {% for question in questions %}
+            <p>{{ question.text }}</p>
+            {% for option in question.options.all %}
+                <input type="radio" name="q{{ question.id }}" value="{{ option.id }}"> {{ option.text }}<br>
+            {% endfor %}
+        {% endfor %}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

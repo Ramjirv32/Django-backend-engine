@@ -1,0 +1,39 @@
+<!-- templates/university/mbti_result_detail.html -->
+{% extends "university/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <a href="{% url 'admin_mbti_results' %}" class="btn btn-link">&larr; Back to results</a>
+  <h3>MBTI Result — {{ result.mbti_type }}</h3>
+  <p><strong>Student:</strong> {{ result.student_name|default:"Anonymous" }}</p>
+  <p><strong>Session:</strong> {{ result.session_id }}</p>
+  <p><strong>Taken at:</strong> {{ result.created_at }}</p>
+
+  <h5 class="mt-3">Scores</h5>
+  <ul>
+    <li>E: {{ result.scores.E|default:0 }}</li>
+    <li>I: {{ result.scores.I|default:0 }}</li>
+    <li>S: {{ result.scores.S|default:0 }}</li>
+    <li>N: {{ result.scores.N|default:0 }}</li>
+    <li>T: {{ result.scores.T|default:0 }}</li>
+    <li>F: {{ result.scores.F|default:0 }}</li>
+    <li>J: {{ result.scores.J|default:0 }}</li>
+    <li>P: {{ result.scores.P|default:0 }}</li>
+  </ul>
+
+  <h5 class="mt-3">Answers</h5>
+  <table class="table">
+    <thead><tr><th>Question</th><th>Selected Option</th><th>Value</th></tr></thead>
+    <tbody>
+      {% for a in answers %}
+      <tr>
+        <td>{{ a.question.text }}</td>
+        <td>{{ a.option.text }}</td>
+        <td>{{ a.option.value }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="text-muted">No answers found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

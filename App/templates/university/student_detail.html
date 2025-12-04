@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+    <style>
+        body { font-family: Arial; background: #f3f4f6; padding: 20px; }
+        .box { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        h2 { margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Student Details</h2>
+
+    <p><b>Name:</b> {{ student.name }}</p>
+    <p><b>Email:</b> {{ student.email }}</p>
+    <p><b>Phone:</b> {{ student.phone }}</p>
+    <p><b>City:</b> {{ student.city }}</p>
+    <p><b>Country:</b> {{ student.country }}</p>
+</div>
+
+<div class="box">
+    <h2>MBTI Test History</h2>
+
+    {% if mbti_history %}
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Date</th>
+            </tr>
+
+            {% for r in mbti_history %}
+            <tr>
+                <td>{{ r.mbti_type }}</td>
+                <td>{{ r.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No MBTI tests taken.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% for q in questions %}
+    <h3>{{ q.text }}</h3>
+    <ul>
+        {% for opt in q.options.all %}
+            <li>{{ opt.option_text }}</li>
+        {% endfor %}
+    </ul>
+{% endfor %}

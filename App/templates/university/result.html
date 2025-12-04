@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MBTI Result</title>
+</head>
+<body>
+    <h1>MBTI Test Result</h1>
+    <p><strong>Result:</strong> {{ result }}</p>
+
+    <h2>Scores</h2>
+    <ul>
+        <li>E: {{ score.E }}</li>
+        <li>I: {{ score.I }}</li>
+        <li>S: {{ score.S }}</li>
+        <li>N: {{ score.N }}</li>
+        <li>T: {{ score.T }}</li>
+        <li>F: {{ score.F }}</li>
+        <li>J: {{ score.J }}</li>
+        <li>P: {{ score.P }}</li>
+    </ul>
+
+    <a href="{% url 'mbti_test' %}">Take Test Again</a>
+</body>
+</html>

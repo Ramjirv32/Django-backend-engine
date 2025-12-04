@@ -1,0 +1,40 @@
+<!-- templates/university/mbti_results.html -->
+{% extends "university/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>MBTI Test Results</h3>
+  <div class="mb-3">
+    <a href="{% url 'admin_mbti_analytics' %}" class="btn btn-secondary">Analytics</a>
+    <a href="{% url 'export_mbti_results_csv' %}" class="btn btn-outline-primary">Export CSV</a>
+    <a href="{% url 'export_mbti_results_pdf' %}" class="btn btn-outline-primary">Export PDF</a>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>MBTI</th>
+        <th>Date</th>
+        <th>Session</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td>{{ r.student_name|default:"Anonymous" }}</td>
+        <td><strong>{{ r.mbti_type }}</strong></td>
+        <td>{{ r.created_at }}</td>
+        <td>{{ r.session_id }}</td>
+        <td>
+          <a class="btn btn-sm btn-primary" href="{% url 'admin_mbti_result_detail' r.id %}">View</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'delete_question' r.id %}" onclick="return confirm('Delete this result?');">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-muted">No results yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

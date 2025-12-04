@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        .welcome {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            width: 260px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        .card a {
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #3498db;
+            color: white;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #2980b9;
+        }
+
+        .logout-btn {
+            float: right;
+            margin-top: -38px;
+        }
+
+        .logout-btn a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            background: #e74c3c;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .logout-btn a:hover {
+            background: #c0392b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        Student Dashboard
+        <div class="logout-btn">
+            <a href="/student/logout/">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Welcome, {{ username }} 👋</h2>
+
+        <p class="welcome">
+            What would you like to do today?
+        </p>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>Start MBTI Test</h3>
+                <p>Take the personality test to discover your MBTI type.</p>
+                <a href="/mbti/start/">Start Test</a>
+            </div>
+
+            <div class="card">
+                <h3>Your MBTI Results</h3>
+                <p>See all personality test results you've taken.</p>
+                <a href="/student/mbti/results/">View Results</a>
+            </div>
+
+            <div class="card">
+                <h3>Profile</h3>
+                <p>View your profile information and update details.</p>
+                <a href="/student/profile/">View Profile</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
